@@ -385,7 +385,7 @@ pre { white-space:pre-wrap; overflow-wrap:anywhere; }
   .controls button { white-space:nowrap; font-size:14px; }
   #go { flex:1 1 auto; justify-content:center; }
   #mute, #stop { flex:1 1 0; justify-content:center; padding:0 12px; }
-  .hud { flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; margin-top:8px; padding-top:8px; }
+  .hud { flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; margin-top:8px; padding-top:8px; padding-right:28px; -webkit-mask-image:linear-gradient(90deg,#000 85%,transparent); mask-image:linear-gradient(90deg,#000 85%,transparent); }
   .hud > div, .hud button { flex:none; white-space:nowrap; }
   #details { margin-left:0; }
   dialog { padding:20px; border-radius:20px; }
@@ -395,7 +395,8 @@ pre { white-space:pre-wrap; overflow-wrap:anywhere; }
   #topicButton .crumb, #topicButton .crumb + span { display:none; }
   #activity { font-size:17px; }
   #lesson h1 { font-size:24px; }
-  .header-meta #timer { display:none; }
+  #timer { min-width:0; font-size:12px; }
+  #status { padding:0 10px; }
 }
 
 @media (prefers-reduced-motion:reduce) {

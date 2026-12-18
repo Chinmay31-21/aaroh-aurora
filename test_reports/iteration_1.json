@@ -1,0 +1,35 @@
+{
+  "summary": "Tested the Aurora Glass redesign of the Aaroh static UI at /api/ on the public URL. Checked: asset loading, layout at 1366x768, 1024x768 and 390x844, the starting state, the Notes and Settings dialogs (every way of opening them), the Electricity preset, #lang changing #language, keyboard focus and the skip link, the real Start-session flow through the WebSocket, the error state, and /api/health. All requested items passed. Nothing showed Live or Listening when it should not. Live voice (Listening, Speaking, transcript, viva modes) could not be tested because no SARVAM_API_KEY is set; this is not a failure.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "wss /api/voice (public ingress)", "issue": "Informational: through the public URL, a socket opened with Origin https://evil.example.com (and with no Origin) was accepted and received missing_credentials. Through localhost:8001 the app itself rejects these with 403, so the app's origin check works. Likely cause (not confirmed): the preview ingress rewrites or normalises the Origin header. This is an environment detail, not an app bug; check it again on the production deployment."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Mobile 390x844 header", "issues": ["#timer is hidden on mobile, so session time is not visible there. Minor, may be intentional."]},
+      {"screen": "Mobile 390x844 dock", "issues": ["The HUD chip row scrolls sideways and the TTFA chip is cut off at the right edge, with no fade or scroll hint. Minor."]},
+      {"screen": "After a failed start", "issues": ["The transcript is left blank: the original main.js clears #log on start, so the 'Your conversation will appear here.' placeholder disappears. The lesson title also changes to 'Ask a STEM question'. Both come from unchanged main.js logic, not the redesign. Just noting it."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_aaroh_ws_health.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "Optional: show #timer on mobile, or accept hiding it.",
+    "Optional: add a fade or scroll hint to the mobile HUD chip row.",
+    "Informational: before production, confirm that foreign-origin WebSockets are rejected on the real deployment, since the preview ingress let them through."
+  ],
+  "critical_code_review_comments": [
+    "aurora.js only reads text and sets data-voice and --lvl. It does not touch the audio or the socket, and it wraps HUD.level without changing its behaviour. Good.",
+    "derive() matches English status strings with regexes, so a new error message in main.js that avoids those words would show as offline instead of error. Acceptable for a presentation-only layer, but fragile.",
+    "The failure regex includes 'closed', so 'Connection closed. Start again.' maps to error. That is intended. Watch for future neutral messages that contain 'closed'."
+  ],
+  "updated_files": ["/app/backend/tests/test_aaroh_ws_health.py"],
+  "success_rate": {"backend": "100% (12/12 plus 1 documented xfail for the ingress origin behaviour)", "frontend": "100% of the requested checks"},
+  "seed_data_creation": "None",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "The root URL shows the React shell and then sends you to /api/, where the Aaroh UI lives. In the headless browser, after grant_permissions(['microphone']), #go goes Connecting… / 'Allow microphone access', then the WebSocket opens, then about 300ms later 'Set SARVAM_API_KEY and restart.' appears with body[data-voice]=error, #orbStateText=Error, #go visible and #stop hidden. Pytest: cd /app/backend && python -m pytest tests/test_aaroh_ws_health.py -p no:cacheprovider. At 1024 the sidebar shows icons only; labels are visually hidden with clip, so they keep their accessible names."
+}
