@@ -16,7 +16,12 @@ Presentation-only "Aurora Glass" redesign of the existing Aaroh voice-first STEM
 - static/main.js: one change. The WebSocket URL is now relative (new URL('voice', location.href)), which still resolves to /voice at root.
 - Tests: design_smoke static 6/6, pytest tests/frontend+core 93 passed, test_audio.js pass, testing agent iteration_1 all passed.
 
+## Iteration 2 (Dec 2026)
+- Pink/white theme (#FFFAFD/#FFF2F8/#F7EAF3, aubergine #35143A, rose #D94F97, mauve #9860B5, pale pink #F5DDEA).
+- 3D rose-magenta-violet glass orb. Listening: the halo follows the real mic level. Thinking: a rotating ring. Speaking: follows the real output level. Muted/error/reconnecting: static. Reduced motion is respected.
+- Reply-language badge on the orb (#orbLang), viva steps and result tallies taken from the real #score counts (#vivaProgress), lesson Full view (#lessonExpand), and a mobile Stats toggle with a fixed dock and bottom padding (--dock-h).
+- Transcript scrolling fixed (::details-content flex). SARVAM_API_KEY added. A live session was tested end to end: transcript, scenes, mute, barge-in interruption and viva.
+
 ## Backlog
-- P0: Add SARVAM_API_KEY, then test live voice (listening, speaking, interruption, transcript, keyterm acknowledgement, viva).
 - P1: Add the production domain to AAROH_ALLOWED_ORIGINS before deploying.
 - P2: Optional orb-state mapping hooks (data attributes) from main.js, so the mapping does not depend on English text matching.

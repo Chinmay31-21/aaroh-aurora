@@ -36,6 +36,7 @@
   const level = HUD.level
   HUD.level = value => {
     level(value)
+    if (value != null && !['listening','hearing','speaking'].includes(body.dataset.voice)) return
     orb.style.setProperty('--lvl',value == null ? '0' : Math.min(1,value*8).toFixed(3))
   }
   const observe = (ids,fn) => { const o = new MutationObserver(fn); for (const id of ids) o.observe(el(id),{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:['hidden']}); fn() }
@@ -47,10 +48,10 @@
     badge.hidden = !value || value === '—'
   })
   // Viva steps come only from the real counts in #score and the delivered #question.
-  observe(['score','question','feedback'],() => {
+  observe(['score','question','feedback','modeStatus'],() => {
     const m = /Independent (\d+) · Assisted (\d+) · Unresolved (\d+) · Ungraded (\d+)/.exec(el('score').textContent)
-    const asked = !el('question').hidden
-    el('vivaProgress').hidden = !m && !asked
+    const asked = !el('question').hidden, viva = el('mode').value === 'viva'
+    el('vivaProgress').hidden = !viva || (!m && !asked)
     const steps = el('vivaSteps'), tally = el('vivaTally')
     steps.replaceChildren(); tally.replaceChildren()
     if (!m) { if (asked) tally.textContent = 'Result counts unavailable'; return }

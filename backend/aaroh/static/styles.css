@@ -149,7 +149,7 @@ body[data-voice="offline"] .orb { filter:saturate(.45) brightness(1.04); opacity
 body[data-voice="offline"] .orb-halo { opacity:0; }
 body[data-voice="connecting"] .orb-state, body[data-voice="thinking"] .orb-state, body[data-voice="listening"] .orb-state, body[data-voice="hearing"] .orb-state, body[data-voice="live"] .orb-state, body[data-voice="replay"] .orb-state { background:var(--violet-pale); color:var(--rose-text); }
 body[data-voice="listening"] .orb-state-icon, body[data-voice="hearing"] .orb-state-icon { -webkit-mask-image:var(--i-mic); mask-image:var(--i-mic); }
-body[data-voice="speaking"] .orb-state { background:#FFE6D6; color:#8A3A1E; }
+body[data-voice="speaking"] .orb-state { background:#EFE3F7; color:var(--mauve-text); }
 body[data-voice="speaking"] .orb-state-icon { -webkit-mask-image:var(--i-wave); mask-image:var(--i-wave); }
 body[data-voice="thinking"] .orb-state-icon { -webkit-mask-image:var(--i-spark); mask-image:var(--i-spark); }
 body[data-voice="connecting"] .orb-state-icon, body[data-voice="reconnecting"] .orb-state-icon { -webkit-mask-image:var(--i-loop); mask-image:var(--i-loop); }
@@ -235,7 +235,11 @@ body[data-voice="thinking"] .orb-halo { opacity:.45; }
 
 /* Transcript */
 /* Viva progress, lesson full view */
-.viva-progress { margin:0 0 12px; }
+.viva-progress { margin:0 0 12px; order:1; }
+body[data-voice="offline"] #vivaProgress, body[data-voice="error"] #vivaProgress { display:none; }
+#practice { display:flex; flex-direction:column; }
+#practice > .card-title { order:0; } #question { order:2; } #feedback { order:3; } #practice > .row { order:4; } #modeStatus { order:5; } #score { order:6; }
+#practice:has(#question:not([hidden])) { max-height:46vh; }
 .viva-steps { list-style:none; display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:0 0 8px; padding:0; }
 .viva-steps li { min-width:32px; height:32px; padding:0 8px; display:grid; place-items:center; border-radius:999px; font-size:12px; font-weight:700; }
 .viva-steps li.done { background:var(--violet-pale); color:var(--rose-text); }
@@ -243,7 +247,7 @@ body[data-voice="thinking"] .orb-halo { opacity:.45; }
 .viva-steps li + li { position:relative; }
 .viva-tally { display:flex; flex-wrap:wrap; gap:6px; margin:0; font-size:12px; color:var(--muted); }
 .tally { padding:3px 10px; border-radius:999px; font-weight:600; border:1px solid currentColor; background:#fff; }
-#practice:has(#vivaSteps li) #score { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+body:not([data-voice="offline"]):not([data-voice="error"]) #practice:has(#vivaProgress:not([hidden]) li) #score { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
 .tally.independent { color:var(--success-text); } .tally.assisted { color:var(--warning-text); } .tally.unresolved { color:var(--error-text); } .tally.ungraded { color:#5E5163; }
 .lesson-tools { gap:8px; }
 #lessonExpand { display:none; min-height:36px; padding:0 14px; font-size:12px; color:var(--mauve-text); border:1px solid rgba(152,96,181,.3); background:rgba(255,255,255,.8); }
@@ -255,7 +259,8 @@ body[data-voice="thinking"] .orb-halo { opacity:.45; }
 #lesson:fullscreen .formulaSteps, #lesson.is-expanded .formulaSteps, #lesson:fullscreen .code, #lesson.is-expanded .code { font-size:clamp(16px,1.4vw,20px); }
 
 #transcript { min-height:0; min-width:0; padding:14px 18px 12px; display:flex; flex-direction:column; background:var(--glass-strong); }
-#transcript[open] { display:flex; }
+#transcript[open] { display:flex; overflow:hidden; }
+#transcript[open]::details-content { display:flex; flex-direction:column; flex:1; min-height:0; }
 #transcript summary { display:flex; align-items:center; gap:10px; min-height:40px; font-size:16px; font-weight:700; cursor:pointer; list-style:none; border-radius:12px; }
 #transcript summary::-webkit-details-marker { display:none; }
 #transcript summary::after { content:"+"; margin-left:auto; width:28px; height:28px; display:grid; place-items:center; border-radius:50%; background:var(--violet-pale); color:var(--violet); font-weight:700; }
