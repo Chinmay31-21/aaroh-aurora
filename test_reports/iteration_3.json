@@ -1,0 +1,39 @@
+{
+  "summary": "Frontend-only test of the Blush Glass refresh: the React homepage at / and the tutor at /api/. HOMEPAGE: all 31 data-testids render once each (nav, hero plus the 3 floating cards, marquee, feature-card-0..6, how-step-0..3, languages, cta, footer). No console or page errors. /assets/bg-blush.webp returns 200, and at 390px the page uses bg-blush-sm.webp. All 4 Start/Open tutor links point to {REACT_APP_BACKEND_URL}/api/, and the footer link opens the tutor (title 'Aaroh · STEM tutor'). Nav anchors scroll smoothly (scroll-behavior smooth) and each section lands at top ~0 with its hash set. On scroll the nav style goes from rgba(255,255,255,.35)/blur(8px) to .82/blur(22px). The hero copy goes from blur(0)/opacity 1 to blur(14px)/opacity 0. Feature cards reveal to opacity 1 / blur(0). The how-line scaleY grows 0.68 -> 1. Cursor: the ring and dot follow the pointer, the ring scales to 1.9 over buttons and the dot hides, and the CSS cursor is none. With reduced motion, or on touch (has_touch/is_mobile, pointer coarse), the ring, dot and glow are not rendered and the cursor is auto. With reduced motion the blob, marquee and orb CSS animations are 'none' and the hero scroll fade is turned off. Responsive at 1366x800, 1024x768 and 390x844: scrollWidth equals innerWidth at all three, and nav links are hidden at 390. TUTOR: the Home rail link (href '/') returns to the homepage. The .ambient::before photo assets/bg-blush.webp returns 200. Blobs run while offline, pause while live (checked in a real session for connecting, hearing, thinking and speaking) and resume after stop. #cursorGlow follows the pointer (translate3d, body.pointer-in, opacity 1). #log and #lesson get is-scrolled plus a mask-image when scrolled and lose it at the top. At 390 the body gets page-scrolled. Regression: offline labels; #panel and #preview open and close, both via the sidebar Settings/Notes proxies and via #settings; #lang auto/hi-IN/mr-IN updates #orbLang to Auto/हिन्दी/मराठी; the mobile Stats toggle sets aria-expanded and .hud-open; #go is 48px and inside the viewport at 1366x768, 1024x768 and 390x844. LIVE SESSION, 2 runs with a fake mic: run 2 fully passed (connecting -> listening -> hearing -> thinking -> speaking -> listening, 1 student article and 4 tutor articles, detected en-IN, orbLang English). In run 1, Sarvam sent playback.cut reason=provider_failure after the first tutor clause; main.js logged 'Provider interrupted playback' and the state went to error. This is a provider-side flake, not caused by the redesign. git diff confirms the protected files (main.js, audio.js, vad-worker.js, hud.js, visuals.js, notes.js, app.py) are unchanged since iteration 2.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "WS /api/voice (Sarvam)", "issue": "Flaky: 1 of 2 live sessions got playback.cut reason=provider_failure after the first tutor clause, so the UI showed the error state. Provider-side; nothing appears in the backend logs. Not related to the redesign."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Homepage custom cursor", "issues": ["When the ring scales to 1.9 over nav links, its backdrop-filter: blur(2px) together with mix-blend-mode: multiply blurs the label under it, so 'Features', 'How it works' and 'Languages' become hard to read while hovered. Remove backdrop-filter from .h-cursor-ring, or lower its background opacity on hover."]},
+      {"screen": "Homepage reduced motion", "issues": ["MotionConfig reducedMotion='user' does not stop style-bound motion values. With prefers-reduced-motion: reduce the .h-langs-row still moves with scroll (translateX -2.7% -> -6.7%), and the hero floating cards still follow the pointer (translateX 14.7px). Gate these on useReducedMotion(), as Hero copy already does. The reveal opacity/blur transitions also still run."]},
+      {"screen": "Homepage 1024x768", "issues": ["The 'Example question' card (.h-f2, right:-6%) runs past the right edge of the viewport and is clipped by overflow-x: clip."]},
+      {"screen": "Homepage footer", "issues": ["footer-open-tutor is 22px tall, below the 44px touch target. home-logo is 35px."]},
+      {"screen": "Homepage languages band", "issues": ["At 1920 and 1366 the third phrase 'Learn in your language' is always cut off at the right edge. This may be intended parallax, but the English phrase is never fully readable."]}
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [
+    "Remove backdrop-filter from .h-cursor-ring (or soften it on hover) so hovered nav and button labels stay readable",
+    "In Sections.jsx LanguagesBand and Hero.jsx Float/OrbScene, skip the scroll and pointer parallax when useReducedMotion() is true",
+    "Keep the .h-f2 floating card inside the viewport at 1024px (for example right:0 in a max-width:1100px media query)",
+    "Give .h-footer a a min-height of 44px with inline-flex and padding"
+  ],
+  "critical_code_review_comments": [
+    "Cursor.jsx: `fine` is read once with useState, so attaching or detaching a mouse never re-evaluates (minor). The pointermove listener calls setHover/setShown on every move, so React re-renders on every pointer event. Compare against the previous value, or use refs/motion values, to avoid churn.",
+    "Ambient.jsx: .h-glow is an absolute 560px element animated by a spring on every pointermove; fine. Its listener stays attached under reduced motion, which is harmless.",
+    "styles.css .ambient::before: the `background:` gradient shorthand is overridden by the following background-image, so if the image fails there is no gradient fallback. Put the gradient in the image-set fallback, or as a second background layer.",
+    "Protected JS is unchanged and all tutor changes are in CSS and aurora.js only, as required."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (frontend-only)", "frontend": "97% (all requested functional checks pass; 5 minor design/a11y items)"},
+  "seed_data_creation": "None. TEST_ articles were injected into #log client-side only and removed afterwards.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "The homepage is React at / (src/home/*) and the tutor is static at /api/ (backend/aaroh/static). For the live session use a second Chromium via async_playwright with --use-fake-ui-for-media-stream --use-fake-device-for-media-stream --use-file-for-fake-audio-capture=/tmp/ohm.wav%noloop. Sarvam sometimes sends provider_failure (1 in 2 runs here), so retry once before reporting. To test #log scroll-blur, append real <article> elements: a plain div filler does not make #log scroll. Emulate touch with new_context(has_touch=True, is_mobile=True); the default automation context reports pointer: fine even at 390px."
+}

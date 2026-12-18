@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValue, useSpring, useReducedMotion } from "framer-motion";
 
 export const Cursor = () => {
@@ -6,15 +6,18 @@ export const Cursor = () => {
   const [fine] = useState(() => window.matchMedia("(pointer: fine)").matches);
   const [hover, setHover] = useState(false);
   const [shown, setShown] = useState(false);
+  const last = useRef({ hover: false, shown: false });
   const x = useMotionValue(-100), y = useMotionValue(-100);
   const rx = useSpring(x, { stiffness: 220, damping: 24, mass: 0.6 });
   const ry = useSpring(y, { stiffness: 220, damping: 24, mass: 0.6 });
   useEffect(() => {
     const move = (e) => {
-      x.set(e.clientX); y.set(e.clientY); setShown(true);
-      setHover(!!e.target.closest?.("a, button, [data-cursor]"));
+      x.set(e.clientX); y.set(e.clientY);
+      const h = !!e.target.closest?.("a, button, [data-cursor]");
+      if (!last.current.shown) { last.current.shown = true; setShown(true); }
+      if (h !== last.current.hover) { last.current.hover = h; setHover(h); }
     };
-    const leave = () => setShown(false);
+    const leave = () => { last.current.shown = false; setShown(false); };
     window.addEventListener("pointermove", move, { passive: true });
     document.addEventListener("pointerleave", leave);
     return () => { window.removeEventListener("pointermove", move); document.removeEventListener("pointerleave", leave); };

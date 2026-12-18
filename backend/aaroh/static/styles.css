@@ -370,10 +370,10 @@ pre { white-space:pre-wrap; overflow-wrap:anywhere; }
 /* ===== Blush Glass layer: white base, pink accents, blurred photo, flowing ambient light ===== */
 body { background:#FFFFFF; }
 .ambient { position:fixed; inset:0; z-index:-1; overflow:hidden; pointer-events:none; contain:strict; }
-.ambient::before { content:""; position:absolute; inset:-4%; background:linear-gradient(180deg,#FFFFFF,#FFF0F6); background-image:image-set(url("assets/bg-blush.webp") type("image/webp")); background-size:cover; background-position:center; }
+.ambient::before { content:""; position:absolute; inset:-4%; background-color:#FFF6FA; background-image:image-set(url("assets/bg-blush.webp") type("image/webp")), linear-gradient(180deg,#FFFFFF,#FFF0F6); background-size:cover; background-position:center; }
 .ambient::after { content:""; position:absolute; inset:0; z-index:3;
   background-image:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.55)), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E"); }
-@media (max-width:900px) { .ambient::before { background-image:image-set(url("assets/bg-blush-sm.webp") type("image/webp")); } }
+@media (max-width:900px) { .ambient::before { background-image:image-set(url("assets/bg-blush-sm.webp") type("image/webp")), linear-gradient(180deg,#FFFFFF,#FFF0F6); } }
 .blob { position:absolute; z-index:1; border-radius:50%; will-change:transform; }
 .blob.b1 { width:46vmax; height:46vmax; left:18%; top:-6%; background:radial-gradient(closest-side, rgba(255,211,230,.85), rgba(255,211,230,0)); }
 .blob.b2 { width:40vmax; height:40vmax; right:-12%; top:-14%; background:radial-gradient(closest-side, rgba(255,190,214,.7), rgba(255,190,214,0)); }

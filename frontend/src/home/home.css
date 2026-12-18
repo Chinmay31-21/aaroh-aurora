@@ -28,7 +28,7 @@
 
 /* Cursor */
 .h-cursor-ring, .h-cursor-dot { position: fixed; left: 0; top: 0; z-index: 100; pointer-events: none; border-radius: 50%; }
-.h-cursor-ring { width: 36px; height: 36px; margin: -18px 0 0 -18px; border: 1.5px solid rgba(232,69,139,.7); background: rgba(252,228,239,.25); backdrop-filter: blur(2px); mix-blend-mode: multiply; }
+.h-cursor-ring { width: 36px; height: 36px; margin: -18px 0 0 -18px; border: 1.5px solid rgba(232,69,139,.7); background: rgba(252,228,239,.12); }
 .h-cursor-dot { width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; background: var(--pink); }
 
 /* Nav */
@@ -131,6 +131,7 @@
 .h-langs-row span:nth-child(1) { color: var(--ink); }
 .h-langs-row span:nth-child(3) { background: linear-gradient(100deg, var(--pink), var(--magenta)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .h-langs-row span:nth-child(5) { color: transparent; -webkit-text-stroke: 1.5px rgba(42,16,32,.35); }
+.h-langs-wrap { flex-wrap: wrap; width: auto; justify-content: center; }
 .h-langs-row i { width: 18px; height: 18px; border-radius: 50%; background: var(--peach); flex: none; }
 .h-langs-note { width: min(1180px, calc(100% - 40px)); margin: 30px auto 0; padding: 18px 22px; border-radius: 20px; background: rgba(255,255,255,.8); border: 1px solid var(--glass-b); color: var(--muted); max-width: 720px; text-align: center; }
 .h-langs-note b { color: var(--pink-d); }
@@ -143,8 +144,10 @@
 .h-privacy { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; color: var(--muted); font-size: 13px; }
 
 .h-footer { position: relative; z-index: 1; width: min(1180px, calc(100% - 40px)); margin: 60px auto 0; padding: 28px 0 40px; display: flex; justify-content: space-between; gap: 16px; border-top: 1px solid rgba(42,16,32,.08); color: var(--muted); font-size: 14px; }
-.h-footer a { color: var(--pink-d); font-weight: 650; text-decoration: none; }
+.h-footer a { color: var(--pink-d); font-weight: 650; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; padding: 0 4px; }
+.h-brand { min-height: 44px; }
 
+@media (max-width: 1100px) { .h-f2 { right: 0; } .h-f1 { left: 0; } }
 @media (max-width: 960px) {
   .h-hero { grid-template-columns: 1fr; padding-top: 120px; gap: 10px; text-align: left; }
   .h-scene { max-width: 420px; }

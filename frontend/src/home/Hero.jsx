@@ -3,10 +3,10 @@ import { motion, useScroll, useTransform, useMotionValue, useSpring, useReducedM
 import { Mic, ArrowRight, Hand, Sigma } from "lucide-react";
 import { TUTOR_URL, reveal } from "./shared";
 
-const Float = ({ className, depth, mx, my, children, delay, testid }) => {
+const Float = ({ className, depth, mx, my, children, delay, testid, calm }) => {
   const x = useTransform(mx, (v) => v * depth), y = useTransform(my, (v) => v * depth);
   return (
-    <motion.div className={`h-float ${className}`} style={{ x, y }} initial={{ opacity: 0, scale: 0.9, filter: "blur(10px)" }}
+    <motion.div className={`h-float ${className}`} style={calm ? {} : { x, y }} initial={{ opacity: 0, scale: 0.9, filter: "blur(10px)" }}
       animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }} transition={{ delay, duration: 0.8, ease: [0.2, 0.7, 0.2, 1] }} data-testid={testid}>
       <div className="h-float-in">{children}</div>
     </motion.div>
@@ -14,9 +14,11 @@ const Float = ({ className, depth, mx, my, children, delay, testid }) => {
 };
 
 const OrbScene = () => {
+  const calm = useReducedMotion();
   const mx = useSpring(useMotionValue(0), { stiffness: 50, damping: 16 });
   const my = useSpring(useMotionValue(0), { stiffness: 50, damping: 16 });
   const move = (e) => {
+    if (calm) return;
     const r = e.currentTarget.getBoundingClientRect();
     mx.set((e.clientX - r.left - r.width / 2) / r.width * 40);
     my.set((e.clientY - r.top - r.height / 2) / r.height * 40);
@@ -24,17 +26,17 @@ const OrbScene = () => {
   const ox = useTransform(mx, (v) => v * -0.4), oy = useTransform(my, (v) => v * -0.4);
   return (
     <div className="h-scene" onPointerMove={move} onPointerLeave={() => { mx.set(0); my.set(0); }} data-testid="hero-orb-scene">
-      <motion.div className="h-orb-wrap" style={{ x: ox, y: oy }} aria-hidden="true">
+      <motion.div className="h-orb-wrap" style={calm ? {} : { x: ox, y: oy }} aria-hidden="true">
         <div className="h-orb-halo" /><div className="h-orb-ring" />
         <div className="h-orb"><span className="h-glyph"><i /><i /><i /><i /><i /></span></div>
       </motion.div>
-      <Float className="h-f1" depth={0.9} mx={mx} my={my} delay={0.5} testid="hero-card-formula">
+      <Float className="h-f1" depth={0.9} mx={mx} my={my} delay={0.5} calm={calm} testid="hero-card-formula">
         <small><Sigma size={14} aria-hidden="true" /> Lesson visual</small><b className="h-formula">V = I × R</b>
       </Float>
-      <Float className="h-f2" depth={1.4} mx={mx} my={my} delay={0.7} testid="hero-card-transcript">
+      <Float className="h-f2" depth={1.4} mx={mx} my={my} delay={0.7} calm={calm} testid="hero-card-transcript">
         <small>Example question</small><p lang="hi">“Ohm ka law kya hai? Simple circuit mein samjhao.”</p>
       </Float>
-      <Float className="h-f3" depth={1.1} mx={mx} my={my} delay={0.9} testid="hero-card-interrupt">
+      <Float className="h-f3" depth={1.1} mx={mx} my={my} delay={0.9} calm={calm} testid="hero-card-interrupt">
         <Hand size={16} aria-hidden="true" /><span>Interrupt anytime, just speak</span>
       </Float>
     </div>

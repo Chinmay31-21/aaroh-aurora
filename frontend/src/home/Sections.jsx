@@ -1,5 +1,5 @@
-import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
 import { AudioLines, Languages, Hand, Sigma, ClipboardCheck, FileText, Tags, Mic, MessageSquare, Save, ArrowRight, ShieldCheck } from "lucide-react";
 import { TUTOR_URL, reveal } from "./shared";
 
@@ -68,12 +68,20 @@ export const Steps = () => {
 };
 
 export const LanguagesBand = () => {
-  const ref = useRef(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const shift = useTransform(scrollYProgress, [0, 1], ["8%", "-8%"]);
+  const ref = useRef(null), row = useRef(null);
+  const calm = useReducedMotion();
+  const [overflow, setOverflow] = useState(0);
+  useEffect(() => {
+    const measure = () => setOverflow(Math.max(0, row.current.scrollWidth - window.innerWidth));
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, []);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 85%", "end 30%"] });
+  const shift = useTransform(scrollYProgress, [0, 1], [0, -overflow]);
   return (
     <section id="languages" className="h-langs" ref={ref} data-testid="languages-section">
-      <motion.div className="h-langs-row" style={{ x: shift }}>
+      <motion.div className={`h-langs-row ${calm ? "h-langs-wrap" : ""}`} ref={row} style={calm ? {} : { x: shift }}>
         <span lang="hi">अपनी भाषा में सीखें</span><i /><span lang="mr">तुमच्या भाषेत शिका</span><i /><span>Learn in your language</span>
       </motion.div>
       <motion.p className="h-langs-note" variants={reveal} initial="hidden" whileInView="show" viewport={{ once: true }}>
