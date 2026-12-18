@@ -84,9 +84,25 @@
   const dock = document.querySelector('.session-dock'), toggle = el('hudToggle')
   toggle.onclick = () => toggle.setAttribute('aria-expanded',String(dock.classList.toggle('hud-open')))
   new ResizeObserver(() => document.documentElement.style.setProperty('--dock-h',dock.offsetHeight+'px')).observe(dock)
+  // Flowing cursor light: eased toward the pointer, transform only, idle when the pointer rests.
+  const glow = el('cursorGlow'), fine = matchMedia('(pointer: fine)').matches, calm = matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (fine && !calm) {
+    let x = innerWidth/2, y = innerHeight/2, tx = x, ty = y, frame = 0
+    const step = () => {
+      x += (tx-x)*.12; y += (ty-y)*.12
+      glow.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`
+      frame = Math.abs(tx-x) + Math.abs(ty-y) > .5 ? requestAnimationFrame(step) : 0
+    }
+    addEventListener('pointermove',e => { tx = e.clientX; ty = e.clientY; body.classList.add('pointer-in'); if (!frame) frame = requestAnimationFrame(step) },{passive:true})
+    document.addEventListener('pointerleave',() => body.classList.remove('pointer-in'))
+  }
+  // Scroll blur: fade content under the top edge once a region is scrolled.
+  for (const id of ['log','lesson']) el(id).addEventListener('scroll',e => e.target.classList.toggle('is-scrolled',e.target.scrollTop > 4),{passive:true})
+  addEventListener('scroll',() => body.classList.toggle('page-scrolled',scrollY > 8),{passive:true})
   for (const link of document.querySelectorAll('.nav-link')) link.addEventListener('click',e => {
     if (link.dataset.proxy) { e.preventDefault(); el(link.dataset.proxy).click(); return }
-    for (const other of document.querySelectorAll('.nav-link[href]')) other.removeAttribute('aria-current')
+    if (link.hasAttribute('data-home')) return
+    for (const other of document.querySelectorAll('.nav-link[href]:not([data-home])')) other.removeAttribute('aria-current')
     link.setAttribute('aria-current','true')
   })
 })()

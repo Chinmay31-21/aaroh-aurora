@@ -4,19 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aaroh · STEM tutor</title>
-<meta name="theme-color" content="#35143A">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="design-tokens.css">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body data-voice="offline">
+<div class="ambient" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><i class="cursor-glow" id="cursorGlow"></i></div>
 <a class="skip-link" href="#lesson">Skip to lesson</a>
 <aside class="app-nav" aria-label="Aaroh navigation">
   <strong class="brand" aria-label="Aaroh STEM voice tutor">
-    <svg class="brand-mark" viewBox="0 0 40 32" aria-hidden="true"><defs><linearGradient id="bm" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FF9CC8"/><stop offset=".55" stop-color="#D94F97"/><stop offset="1" stop-color="#9860B5"/></linearGradient></defs><path d="M3 29 L18 4 L24 14" fill="none" stroke="url(#bm)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 29 L27 9 L37 29" fill="none" stroke="#FFC9A8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/></svg>
+    <svg class="brand-mark" viewBox="0 0 40 32" aria-hidden="true"><defs><linearGradient id="bm" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FF8FBF"/><stop offset=".55" stop-color="#E8458B"/><stop offset="1" stop-color="#A66BD6"/></linearGradient></defs><path d="M3 29 L18 4 L24 14" fill="none" stroke="url(#bm)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 29 L27 9 L37 29" fill="none" stroke="#FFB199" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/></svg>
     <span>Aaroh</span>
   </strong>
   <nav class="nav-list">
+    <a class="nav-link nav-home" href="/" data-home><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg><span class="nav-label">Home</span></a>
     <a class="nav-link" href="#stage" aria-current="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg><span class="nav-label">Live tutor</span></a>
     <a class="nav-link" href="#lesson"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span class="nav-label">Lesson</span></a>
     <a class="nav-link" href="#transcript"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span class="nav-label">Transcript</span></a>
