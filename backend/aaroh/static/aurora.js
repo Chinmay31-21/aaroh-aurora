@@ -38,6 +38,51 @@
     level(value)
     orb.style.setProperty('--lvl',value == null ? '0' : Math.min(1,value*8).toFixed(3))
   }
+  const observe = (ids,fn) => { const o = new MutationObserver(fn); for (const id of ids) o.observe(el(id),{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:['hidden']}); fn() }
+  // Reply language badge mirrors the existing #language output.
+  const names = {'hi-IN':'हिन्दी','mr-IN':'मराठी','en-IN':'English'}
+  observe(['language'],() => {
+    const value = el('language').textContent.trim(), badge = el('orbLang')
+    badge.textContent = names[value] || value
+    badge.hidden = !value || value === '—'
+  })
+  // Viva steps come only from the real counts in #score and the delivered #question.
+  observe(['score','question','feedback'],() => {
+    const m = /Independent (\d+) · Assisted (\d+) · Unresolved (\d+) · Ungraded (\d+)/.exec(el('score').textContent)
+    const asked = !el('question').hidden
+    el('vivaProgress').hidden = !m && !asked
+    const steps = el('vivaSteps'), tally = el('vivaTally')
+    steps.replaceChildren(); tally.replaceChildren()
+    if (!m) { if (asked) tally.textContent = 'Result counts unavailable'; return }
+    const kinds = ['independent','assisted','unresolved','ungraded'], counts = m.slice(1).map(Number)
+    const total = counts.reduce((a,b) => a+b,0), first = Math.max(1,total-7)
+    for (let n = first; n <= total; n++) {
+      const li = document.createElement('li'); li.className = 'done'; li.textContent = n; li.setAttribute('aria-label','Question '+n+' resolved'); steps.append(li)
+    }
+    if (asked) {
+      const awaiting = /Awaiting answer/.test(el('feedback').textContent), li = document.createElement('li')
+      li.className = 'current'; li.setAttribute('aria-current','step')
+      li.textContent = awaiting ? 'Q'+(total+1) : 'Now'
+      li.setAttribute('aria-label',awaiting ? 'Current question '+(total+1) : 'Current question')
+      steps.append(li)
+    }
+    kinds.forEach((kind,i) => { const chip = document.createElement('span'); chip.className = 'tally '+kind; chip.textContent = kind[0].toUpperCase()+kind.slice(1)+' '+counts[i]; tally.append(chip) })
+  })
+  // Full view of the lesson card (Fullscreen API, with an overlay fallback).
+  const lesson = el('lesson'), expand = el('lessonExpand')
+  const setExpanded = on => { expand.setAttribute('aria-pressed',String(on)); expand.textContent = on ? 'Exit full view' : 'Full view' }
+  expand.onclick = () => {
+    if (document.fullscreenElement) return document.exitFullscreen()
+    if (lesson.classList.contains('is-expanded')) { lesson.classList.remove('is-expanded'); return setExpanded(false) }
+    if (lesson.requestFullscreen) lesson.requestFullscreen().catch(() => { lesson.classList.add('is-expanded'); setExpanded(true) })
+    else { lesson.classList.add('is-expanded'); setExpanded(true) }
+  }
+  document.addEventListener('fullscreenchange',() => setExpanded(document.fullscreenElement === lesson))
+  document.addEventListener('keydown',e => { if (e.key === 'Escape' && lesson.classList.contains('is-expanded')) { lesson.classList.remove('is-expanded'); setExpanded(false) } })
+  // Mobile stats toggle and dock height for bottom spacing.
+  const dock = document.querySelector('.session-dock'), toggle = el('hudToggle')
+  toggle.onclick = () => toggle.setAttribute('aria-expanded',String(dock.classList.toggle('hud-open')))
+  new ResizeObserver(() => document.documentElement.style.setProperty('--dock-h',dock.offsetHeight+'px')).observe(dock)
   for (const link of document.querySelectorAll('.nav-link')) link.addEventListener('click',e => {
     if (link.dataset.proxy) { e.preventDefault(); el(link.dataset.proxy).click(); return }
     for (const other of document.querySelectorAll('.nav-link[href]')) other.removeAttribute('aria-current')

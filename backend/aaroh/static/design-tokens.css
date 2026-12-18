@@ -1,24 +1,24 @@
 /* Aurora Glass tokens. Approximations of the reference palette. No remote fonts. */
 :root {
   color-scheme: light;
-  --canvas: #F8F2F9;
-  --lavender: #EEE3F5;
-  --warm: #FFF8EF;
-  --plum-1: #2D103B;
-  --plum-2: #4B1D61;
-  --violet: #873FC3;
-  --violet-hover: #7132A8;
-  --violet-pale: #E9D9F4;
+  --canvas: #FFFAFD;
+  --lavender: #FFF2F8;
+  --warm: #F7EAF3;
+  --plum-1: #35143A;
+  --plum-2: #4E2054;
+  --violet: #D94F97;
+  --violet-hover: #BE3F83;
+  --violet-pale: #F5DDEA;
   --amber: #F39A2E;
   --gold: #FFC15C;
   --coral: #FF6D82;
-  --orchid: #A644DD;
-  --glass: rgba(255,255,255,.70);
+  --orchid: #9860B5;
+  --glass: rgba(255,255,255,.72);
   --glass-strong: rgba(255,255,255,.86);
   --glass-border: rgba(255,255,255,.88);
   --blur: 16px;
-  --ink: #2B1733;
-  --muted: #75677B;
+  --ink: #35143A;
+  --muted: #725F72;
   --success: #3B9B68;
   --warning: #D99125;
   --error: #D95C68;
@@ -26,7 +26,7 @@
   --error-text: #A8384A;
   --success-text: #26734B;
   --line: rgba(117,103,123,.18);
-  --shadow: 0 16px 42px rgba(52,24,66,.12);
+  --shadow: 0 16px 42px rgba(53,20,58,.11);
   --shadow-soft: 0 6px 18px rgba(52,24,66,.08);
   --radius-card: 22px;
   --radius-sm: 14px;
@@ -34,6 +34,10 @@
   --font-ui: Inter, "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Noto Sans Devanagari", "Nirmala UI", "Mangal", sans-serif;
   --font-math: "Cambria Math", "STIX Two Math", "Latin Modern Math", Cambria, Georgia, "Noto Serif Devanagari", serif;
   --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, "SFMono-Regular", Menlo, monospace;
+  --mauve-text: #7A4597;
+  --rose-text: #9C2C68;
+  --magenta: #C2378F;
+  --iris: #7A3FB8;
   --rail: 232px;
   --orb: 148px;
   --i-mic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z'/%3E%3Cpath d='M19 10v2a7 7 0 0 1-14 0v-2'/%3E%3Cpath d='M12 19v3'/%3E%3C/svg%3E");
